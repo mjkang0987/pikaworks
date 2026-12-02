@@ -4,6 +4,7 @@ import Reveal from '../../components/Reveal';
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import LatestPosts from '../../components/LatestPosts';
+import WalkthroughTabs from '../../components/WalkthroughTabs';
 import { PRODUCTS, getProduct } from '../../data/products';
 
 export const dynamicParams = false;
@@ -36,6 +37,32 @@ export async function generateMetadata({ params }) {
       images: [product.shot],
     },
   };
+}
+
+function WalkthroughSteps({ steps, slug }) {
+  return (
+    <ol className="grid gap-4 sm:grid-cols-2">
+      {steps.map(([description, screenshot, alt], index) => (
+        <li key={description} className="rounded-[var(--radius-card)] border border-border bg-white p-5">
+          <p className="flex gap-3 break-keep text-sm leading-relaxed text-ink">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">
+              {index + 1}
+            </span>
+            {description}
+          </p>
+          {screenshot && (
+            <img
+              src={`/shots/${slug}/${screenshot}.webp`}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto mt-4 h-auto w-full max-w-[16rem] rounded-xl border border-border"
+            />
+          )}
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 export default async function ProductPage({ params }) {
@@ -165,34 +192,18 @@ export default async function ProductPage({ params }) {
             <h2 id="walkthrough-title" className="mb-10 text-center text-2xl font-black tracking-tight text-ink sm:text-3xl">
               가족 앨범에 들어가는 방법
             </h2>
-            <div className="space-y-12">
-              {walkthroughs.map(({ title, steps }) => (
-                <div key={title}>
-                  <h3 className="mb-5 text-xl font-bold tracking-tight text-ink">{title}</h3>
-                  <ol className="grid gap-4 sm:grid-cols-2">
-                    {steps.map(([description, screenshot, alt], index) => (
-                      <li key={description} className="rounded-[var(--radius-card)] border border-border bg-white p-5">
-                        <p className="flex gap-3 break-keep text-sm leading-relaxed text-ink">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">
-                            {index + 1}
-                          </span>
-                          {description}
-                        </p>
-                        {screenshot && (
-                          <img
-                            src={`/shots/${slug}/${screenshot}.webp`}
-                            alt={alt}
-                            loading="lazy"
-                            decoding="async"
-                            className="mx-auto mt-4 h-auto w-full max-w-[16rem] rounded-xl border border-border"
-                          />
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
+            <WalkthroughTabs labels={['웹에서 보기', '안드로이드 앱에서 보기']}>
+              <WalkthroughSteps steps={walkthroughs[1].steps} slug={slug} />
+              <WalkthroughSteps steps={walkthroughs[2].steps} slug={slug} />
+            </WalkthroughTabs>
+            <details className="mt-8 rounded-[var(--radius-card)] border border-border bg-white p-5">
+              <summary className="cursor-pointer text-lg font-bold text-ink">
+                {walkthroughs[0].title}
+              </summary>
+              <div className="mt-5">
+                <WalkthroughSteps steps={walkthroughs[0].steps} slug={slug} />
+              </div>
+            </details>
           </div>
         </section>
       )}
