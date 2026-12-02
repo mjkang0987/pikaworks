@@ -313,9 +313,25 @@ export const PRODUCTS = [
     name: '스위피 (Sweepea)',
     tagline: '아이의 오늘을, 가족과 함께',
     desc: '아기 사진과 영상을 가족끼리 나누는 비공개 앨범. 할머니·할아버지도 가입 없이 볼 수 있어요.',
-    href: 'https://play.google.com/store/apps/details?id=kr.co.sweepea.app',
-    ctaLabel: 'Google Play에서 받기',
-    status: 'Android 앱',
+    href: 'https://sweepea.co.kr',
+    ctaLabel: '웹에서 시작하기',
+    android: 'https://play.google.com/store/apps/details?id=kr.co.sweepea.app',
+    status: '웹 · Android',
+    benefitsTitle: '가족 앨범에 들어가는 방법',
+    benefits: [
+      {
+        title: '웹에서 보기',
+        desc: '엄마·아빠에게 앨범 링크와 비밀번호를 받아요. 카톡이나 문자로 받은 링크를 열고, 이름과 숫자 4자리 비밀번호를 입력하면 가입 없이 볼 수 있어요.',
+      },
+      {
+        title: '안드로이드 앱에서 보기',
+        desc: '스위피를 설치하고 엄마·아빠에게 인증번호를 요청해요. 앱에서 «인증번호를 받았어요»를 누르고, 숫자 6자리 인증번호와 앨범 비밀번호를 차례로 입력해요.',
+      },
+      {
+        title: '가족에게 초대 보내기',
+        desc: '엄마·아빠는 스위피의 «설정 › 가족»에서 웹으로 볼 가족에게 앨범 링크를 보내요. 안드로이드 앱으로 볼 가족에게는 앱의 같은 메뉴에서 인증번호를 발급해 보내요.',
+      },
+    ],
     shot: '/shots/sweepea.webp',
     accent: '#48b99b',
     summary:

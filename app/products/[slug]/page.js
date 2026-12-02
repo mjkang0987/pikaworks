@@ -44,10 +44,21 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const {
-    name, tagline, summary, benefits, features, gallery, steps, faq,
-    href, ctaLabel, ios, price, shot, accent,
+    name, tagline, summary, benefits, benefitsTitle, features, gallery, steps, faq,
+    href, ctaLabel, ios, android, price, shot, accent,
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
+
+  const androidLink = android && (
+    <a
+      href={android}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-full border border-current px-6 py-3 text-sm font-semibold transition-transform duration-300 hover:-translate-y-0.5"
+    >
+      Google Play에서 받기 <span aria-hidden>↗</span>
+    </a>
+  );
 
   return (
     <div className="min-h-screen">
@@ -102,7 +113,7 @@ export default async function ProductPage({ params }) {
           >
             {summary}
           </Reveal>
-          <Reveal delay={240} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Reveal delay={240} className="mt-8 flex flex-wrap items-center justify-center gap-3 text-white">
             <a
               href={href}
               target="_blank"
@@ -114,6 +125,7 @@ export default async function ProductPage({ params }) {
                 ↗
               </span>
             </a>
+            {androidLink}
             {ios && (
               <a
                 href={ios}
@@ -153,7 +165,7 @@ export default async function ProductPage({ params }) {
           <div className="mx-auto max-w-5xl px-5 py-16 sm:py-20">
             <Reveal className="mb-10 text-center">
               <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-                왜 쓰나요
+                {benefitsTitle ?? '왜 쓰나요'}
               </h2>
             </Reveal>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -345,7 +357,7 @@ export default async function ProductPage({ params }) {
               <p className="mt-3 text-sm text-muted">{price}로 시작할 수 있습니다.</p>
             )}
           </Reveal>
-          <Reveal delay={90} className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Reveal delay={90} className="mt-7 flex flex-wrap items-center justify-center gap-3 text-ink">
             <a
               href={href}
               target="_blank"
@@ -357,6 +369,7 @@ export default async function ProductPage({ params }) {
                 ↗
               </span>
             </a>
+            {androidLink}
             {ios && (
               <a
                 href={ios}
