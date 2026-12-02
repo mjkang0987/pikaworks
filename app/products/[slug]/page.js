@@ -44,7 +44,7 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const {
-    name, tagline, summary, benefits, benefitsTitle, features, gallery, steps, faq,
+    name, tagline, summary, benefits, walkthroughs, features, gallery, steps, faq,
     href, ctaLabel, ios, android, price, shot, accent,
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
@@ -159,13 +159,51 @@ export default async function ProductPage({ params }) {
         </section>
       )}
 
+      {walkthroughs?.length > 0 && (
+        <section aria-labelledby="walkthrough-title" className="border-t border-border bg-bg-soft">
+          <div className="mx-auto max-w-5xl px-5 py-16 sm:py-20">
+            <h2 id="walkthrough-title" className="mb-10 text-center text-2xl font-black tracking-tight text-ink sm:text-3xl">
+              가족 앨범에 들어가는 방법
+            </h2>
+            <div className="space-y-12">
+              {walkthroughs.map(({ title, steps }) => (
+                <div key={title}>
+                  <h3 className="mb-5 text-xl font-bold tracking-tight text-ink">{title}</h3>
+                  <ol className="grid gap-4 sm:grid-cols-2">
+                    {steps.map(([description, screenshot, alt], index) => (
+                      <li key={description} className="rounded-[var(--radius-card)] border border-border bg-white p-5">
+                        <p className="flex gap-3 break-keep text-sm leading-relaxed text-ink">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">
+                            {index + 1}
+                          </span>
+                          {description}
+                        </p>
+                        {screenshot && (
+                          <img
+                            src={`/shots/${slug}/${screenshot}.webp`}
+                            alt={alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="mx-auto mt-4 h-auto w-full max-w-[16rem] rounded-xl border border-border"
+                          />
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── 왜 쓰나요 ──────────────────────────── */}
       {benefits?.length > 0 && (
         <section className="border-t border-border bg-ink">
           <div className="mx-auto max-w-5xl px-5 py-16 sm:py-20">
             <Reveal className="mb-10 text-center">
               <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-                {benefitsTitle ?? '왜 쓰나요'}
+                왜 쓰나요
               </h2>
             </Reveal>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
