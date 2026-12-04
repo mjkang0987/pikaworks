@@ -103,7 +103,7 @@ export default function LatestPosts() {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full flex-col justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-white p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(101,38,217,0.3)]"
+            className="group flex h-full flex-col justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-white p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(138,86,11,0.3)]"
           >
             <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-brand">
               {p.title}

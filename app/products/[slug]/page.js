@@ -98,7 +98,7 @@ export default async function ProductPage({ params }) {
             className="animate-blob-1 absolute -left-24 -top-24 h-80 w-80 rounded-full blur-3xl"
             style={{ background: `${accent}4d` }}
           />
-          <div className="animate-blob-2 absolute -right-16 top-16 h-72 w-72 rounded-full bg-[#9a6bff]/25 blur-3xl" />
+          <div className="animate-blob-2 absolute -right-16 top-16 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-3xl text-center">
@@ -447,7 +447,7 @@ export default async function ProductPage({ params }) {
               <Reveal as="li" key={p.slug} delay={i * 90}>
                 <Link
                   href={`/products/${p.slug}`}
-                  className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg-soft p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-28px_rgba(101,38,217,0.45)]"
+                  className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg-soft p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-28px_rgba(138,86,11,0.45)]"
                 >
                   <div className="flex items-center gap-2">
                     <span

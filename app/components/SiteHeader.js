@@ -33,7 +33,7 @@ export default function SiteHeader() {
           </a>
         </nav>
       </div>
-      <span className="block h-0.5 w-full bg-gradient-to-r from-brand via-brand-strong to-brand" />
+      <span className="block h-0.5 w-full bg-gradient-to-r from-gold via-gold-strong to-gold" />
     </header>
   );
 }

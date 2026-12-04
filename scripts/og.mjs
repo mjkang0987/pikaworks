@@ -1,29 +1,29 @@
 import { chromium } from 'playwright';
 import { readFileSync } from 'fs';
 
-const logo = readFileSync('public/logo.svg', 'utf8');
+const logo = readFileSync('public/logo-dark.svg', 'utf8');
 const html = `<!doctype html><html><head><meta charset="utf8"><style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { width:1200px; height:630px; overflow:hidden;
     font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;
-    background:#1c1c1e; position:relative; }
+    background:#fff9ed; position:relative; }
   .blob{position:absolute;border-radius:50%;filter:blur(80px);}
-  .b1{width:420px;height:420px;background:rgba(101,38,217,.45);top:-120px;left:-80px;}
-  .b2{width:360px;height:360px;background:rgba(154,107,255,.35);bottom:-120px;right:-60px;}
+  .b1{width:420px;height:420px;background:rgba(242,185,79,.18);top:-120px;left:-80px;}
+  .b2{width:360px;height:360px;background:rgba(242,185,79,.12);bottom:-120px;right:-60px;}
   .wrap{position:relative;height:100%;display:flex;flex-direction:column;
     justify-content:center;padding:0 96px;gap:32px;}
   .logo{height:56px;width:auto;}
   .logo svg{height:56px;width:auto;}
-  .tagline{font-size:64px;font-weight:900;line-height:1.15;color:#fff;letter-spacing:-.02em;}
-  .accent{background:linear-gradient(100deg,#9a6bff,#6526d9);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .sub{font-size:28px;color:rgba(255,255,255,.6);font-weight:500;}
-  .dot{color:#9a6bff;}
+  .tagline{font-size:64px;font-weight:900;line-height:1.15;color:#38352f;letter-spacing:-.02em;}
+  .accent{background:linear-gradient(100deg,#704406,#b5751d);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{font-size:28px;color:#766b5c;font-weight:500;}
+  .dot{color:#e6a748;}
 </style></head><body>
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
     <div class="logo">${logo}</div>
     <div class="tagline">일상을 정리하는<br><span class="accent">작은 도구들</span></div>
-    <div class="sub">ClipNote <span class="dot">·</span> Take a Seat <span class="dot">·</span> blog</div>
+    <div class="sub">필요해서 만들고, 누구나 쉽게 쓰도록.</div>
   </div>
 </body></html>`;
 

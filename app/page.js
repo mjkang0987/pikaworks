@@ -24,26 +24,26 @@ export default function Home() {
       {/* ── hero ───────────────────────────────── */}
       <section
         id="top"
-        className="relative overflow-hidden bg-ink px-5 py-24 sm:py-32"
+        className="relative overflow-hidden bg-bg-soft px-5 py-24 sm:py-32"
       >
         {/* ambient blobs */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="animate-blob-1 absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl" />
-          <div className="animate-blob-2 absolute -right-16 top-24 h-72 w-72 rounded-full bg-[#9a6bff]/25 blur-3xl" />
-          <div className="animate-blob-1 absolute bottom-[-6rem] left-1/3 h-64 w-64 rounded-full bg-brand-strong/25 blur-3xl" />
+          <div className="animate-blob-1 absolute -left-24 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
+          <div className="animate-blob-2 absolute -right-16 top-24 h-72 w-72 rounded-full bg-gold/25 blur-3xl" />
+          <div className="animate-blob-1 absolute bottom-[-6rem] left-1/3 h-64 w-64 rounded-full bg-gold-strong/10 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-3xl text-center">
           <Reveal
             as="span"
-            className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-white/70"
+            className="inline-block rounded-full border border-border bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-muted"
           >
             PIKAWORKS STUDIO
           </Reveal>
           <Reveal
             as="h1"
             delay={80}
-            className="mt-6 text-4xl font-black leading-[1.15] tracking-tight text-white sm:text-6xl"
+            className="mt-6 text-4xl font-black leading-[1.15] tracking-tight text-ink sm:text-6xl"
           >
             일상을 정리하는
             <br />
@@ -52,7 +52,7 @@ export default function Home() {
           <Reveal
             as="p"
             delay={160}
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg"
+            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
             흩어진 링크, 예약, 영상, 기록을 가볍고 단정하게 —<br className="hidden sm:block" />
             PIKAWORKS가 만드는 네 가지 제품을 소개합니다.
@@ -60,7 +60,7 @@ export default function Home() {
           <Reveal delay={240} className="mt-9">
             <a
               href="#products"
-              className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-brand-strong"
+              className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-gold/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-gold-strong"
             >
               제품 둘러보기
               <svg
@@ -131,7 +131,7 @@ export default function Home() {
                     href={c.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full flex-col gap-1 rounded-[var(--radius-card)] border border-border bg-white p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(101,38,217,0.3)]"
+                    className="group flex h-full flex-col gap-1 rounded-[var(--radius-card)] border border-border bg-white p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(138,86,11,0.18)]"
                   >
                     <span className="text-sm font-semibold text-ink transition-colors group-hover:text-brand">
                       {c.title} 계산기

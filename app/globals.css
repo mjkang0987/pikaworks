@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #6526d9;
-  --color-brand-strong: #5018c0;
-  --color-ink: #1c1c1e;
-  --color-bg-soft: #f6f5fb;
-  --color-muted: #74747f;
-  --color-border: #e8e7f0;
+  --color-brand: #8A560B;
+  --color-brand-strong: #704406;
+  --color-gold: #F2B94F;
+  --color-gold-strong: #DCA23D;
+  --color-ink: #38352F;
+  --color-bg-soft: #FFF9ED;
+  --color-muted: #766B5C;
+  --color-border: #E8DCC9;
   --radius-card: 16px;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo",
@@ -88,7 +90,7 @@ html:not(.js) .js-only {
 .animate-bob { animation: bob 4s ease-in-out infinite; }
 
 .text-gradient {
-  background: linear-gradient(100deg, #6526d9, #9a6bff, #6526d9);
+  background: linear-gradient(100deg, #704406, #B5751D, #704406);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

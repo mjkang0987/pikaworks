@@ -29,7 +29,7 @@ export default function ProductCard({ product }) {
       ref={cardRef}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-white shadow-[0_1px_2px_rgba(28,28,30,0.04)] transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(101,38,217,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-white shadow-[0_1px_2px_rgba(28,28,30,0.04)] transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(138,86,11,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       style={{
         transform:
           'perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))',
