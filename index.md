@@ -206,7 +206,9 @@ Next.js 16 정적 export(`output: 'export'`). `main` 에 push 하면 `deploy.yml
 - `public/shots/` — 제품 스크린샷. `<slug>.png`(또는 `.webp`) 는 홈 카드·상세 대표(1280×800 @2x),
   `<slug>/*.png` 는 갤러리(1280×800), `<slug>/m/*.png` 는 갤러리 모바일판(390×844 @2x, 휴대폰 테두리를 둘러 PC 화면에 살짝 겹쳐 노출).
   **운영 사이트에서 찍는다** — 로컬 dev 서버로 찍으면 Next.js 개발 버튼이 함께 찍힌다.
-  Take a Seat 은 게스트 모드 localStorage(`takeaseat.local-db.v1`)에 가상 데이터를 넣어 찍는다
+  Take a Seat 은 게스트 모드 localStorage(`takeaseat.local-db.v1`)에 가상 데이터를 넣어 찍는다.
+  새 창에서 열면 «이전 데이터 불러오기» 창과 첫 사용 안내가 화면을 가리므로, 찍기 전에 sessionStorage `takeaseat.guest-entry-resolved=1`·
+  localStorage `tas-tour-main-v1=1` 을 넣는다. 모바일판은 휴대폰 UA 로 찍어야 휴대폰 문구가 나온다
 - `app/layout.js` — `DESCRIPTION` 이 meta description·OG·트위터 카드에 함께 쓰인다
 - `app/page.js` 의 `CALCULATORS` — 홈에 고정 노출하는 대표 계산기 6개.
   **자동으로 늘지 않는다.** 전체 목록은 블로그 `/calculators/` 가 슬러그(`-calculation`)로

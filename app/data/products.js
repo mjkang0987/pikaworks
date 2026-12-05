@@ -233,6 +233,12 @@ export const PRODUCTS = [
         desc: '오늘 하루를 시간 순서로 봅니다. 시술 소요 시간만큼 블록 길이가 잡히기 때문에 다음 예약까지 얼마나 비는지, 문의가 왔을 때 어디에 끼워 넣을 수 있는지 바로 판단됩니다.',
       },
       {
+        src: '/shots/takeaseat/message.png',
+        mobileSrc: '/shots/takeaseat/m/message.png',
+        title: '예약 안내 보내기',
+        desc: '예약 상세에서 «손님에게 안내 보내기»를 누르면 매장명·고객명·일시·서비스·담당자가 채워진 안내문이 만들어집니다. 확정·변경·취소 중 고르고, 그대로 복사하거나 문자·카카오톡으로 보냅니다. 문구 틀은 설정의 «안내 메시지»에서 매장 말투에 맞게 고칩니다.',
+      },
+      {
         src: '/shots/takeaseat/calendar-month.png',
         mobileSrc: '/shots/takeaseat/m/calendar-month.png',
         title: '월별 보기',
