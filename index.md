@@ -200,12 +200,15 @@ Next.js 16 정적 export(`output: 'export'`). `main` 에 push 하면 `deploy.yml
 
 ### 데이터와 컴포넌트
 
-- `app/data/products.js` — 제품 3개(`clipnote`·`takeaseat`·`blog`)의 소개·기능·FAQ·스크린샷.
+- `app/data/products.js` — 제품 7개(`clipnote`·`takeaseat`·`sweepea`·`pikaplayer`·`daichuu`·`obi`·`blog`)의 소개·기능·FAQ·스크린샷.
   홈 카드와 상세 페이지가 모두 여기서 읽는다. 서비스 저장소의 사본이라 뒤처질 수 있다
-- `public/shots/` — 제품 스크린샷. `<slug>.png` 는 홈 카드·상세 대표(1280×800 @2x),
+  데이츄(`daichuu.pikaworks.kr`)·오벙잇(`obi.pikaworks.kr`)은 서브도메인 웹 서비스다. 홈 히어로의 «여섯 가지 제품»은 블로그를 뺀 수라 제품을 더하면 함께 고친다
+- `public/shots/` — 제품 스크린샷. `<slug>.png`(또는 `.webp`) 는 홈 카드·상세 대표(1280×800 @2x),
   `<slug>/*.png` 는 갤러리(1280×800), `<slug>/m/*.png` 는 갤러리 모바일판(390×844 @2x, 휴대폰 테두리를 둘러 PC 화면에 살짝 겹쳐 노출).
   **운영 사이트에서 찍는다** — 로컬 dev 서버로 찍으면 Next.js 개발 버튼이 함께 찍힌다.
-  Take a Seat 은 게스트 모드 localStorage(`takeaseat.local-db.v1`)에 가상 데이터를 넣어 찍는다
+  Take a Seat 은 게스트 모드 localStorage(`takeaseat.local-db.v1`)에 가상 데이터를 넣어 찍는다.
+  새 창에서 열면 «이전 데이터 불러오기» 창과 첫 사용 안내가 화면을 가리므로, 찍기 전에 sessionStorage `takeaseat.guest-entry-resolved=1`·
+  localStorage `tas-tour-main-v1=1` 을 넣는다. 모바일판은 휴대폰 UA 로 찍어야 휴대폰 문구가 나온다
 - `app/layout.js` — `DESCRIPTION` 이 meta description·OG·트위터 카드에 함께 쓰인다
 - `app/page.js` 의 `CALCULATORS` — 홈에 고정 노출하는 대표 계산기 6개.
   **자동으로 늘지 않는다.** 전체 목록은 블로그 `/calculators/` 가 슬러그(`-calculation`)로

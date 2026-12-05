@@ -30,6 +30,14 @@
 - [x] 홈에 무료 부동산 계산기 섹션 + 헤더·푸터 계산기 링크 (PR #29)
 - [x] 블로그 소개 문구를 현재 블로그(부동산 계산기, 주 3회)에 맞춤. `DESCRIPTION` 교체
 - [x] 제품 스크린샷 전부 재촬영 — 운영 사이트에서 찍어 Next.js 개발 버튼 제거. Take a Seat 은 게스트 모드 localStorage(`takeaseat.local-db.v1`)에 가상 데이터를 넣어 찍는다
+- [x] 제품 추가 — 데이츄(daichuu.pikaworks.kr, 매일 두뇌 퍼즐) · 오벙잇(obi.pikaworks.kr, 오픈채팅방 벙 모집·정산).
+      `products.js` 항목 + 대표 스크린샷(`public/shots/<slug>.webp`, 운영 사이트 1280×800 @2x) + `DESCRIPTION`·키워드.
+      accent 는 흰 글자 대비 4.5 이상이 되도록 브랜드색보다 어둡게 골랐다 (`#b8492f` · `#a15c00`)
+- [x] Take a Seat 소개를 TAS main(2026-12-03)에 맞춤 — 쿠폰 발급·결제 사용, 회원권 판매·기존 등록·결제 사용, 취소 시 혜택 반환,
+      예약 안내 메시지(복사·문자·카카오톡), 어두운 화면, 예약 페이지 언어 자동 선택·자동 번역.
+      나머지 제품은 소개를 고친 뒤 서비스 저장소 변경이 없어 그대로 둠. 스토어 출시 상태도 사이트와 같음
+      (TAS iOS·안드로이드, 스위피 iOS, ClipNote 안드로이드는 아직 스토어에 없음 — 2026-12-05 확인)
+- [x] Take a Seat 갤러리에 «예약 안내 보내기» 화면 추가 (`public/shots/takeaseat/message.png`·`m/message.png`, 운영 사이트 게스트 모드)
 - [x] 화면 미리보기에 모바일 스크린샷(`mobileSrc`, `public/shots/*/m/`) 추가 — 휴대폰 테두리를 둘러 PC 화면 오른쪽 끝에 살짝 겹침, 설명은 위·사진은 섹션 폭 전체
 
 ## takeaseat-1 발행 준비 상태
