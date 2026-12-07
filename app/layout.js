@@ -2,7 +2,7 @@ import './globals.css';
 
 const SITE_URL = 'https://pikaworks.kr';
 const DESCRIPTION =
-  'PIKAWORKS는 링크 카드 앱 ClipNote, 무료 예약·고객 관리 Take a Seat, 비공개 가족 앨범 스위피, 광고 없는 동영상 플레이어 Pika Player, 부동산 계산기 블로그를 만듭니다.';
+  'PIKAWORKS는 링크 카드 앱 ClipNote, 무료 예약·고객 관리 Take a Seat, 비공개 가족 앨범 스위피, 광고 없는 동영상 플레이어 Pika Player, 오픈채팅 벙 모집·정산 오벙잇, 매일 두뇌 퍼즐 데이츄, 부동산 계산기 블로그를 만듭니다.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
