@@ -2,7 +2,7 @@
 
 구조는 `index.md` 를 본다. 이 파일은 "지금 무엇이 되어 있고 다음에 뭘 하는가" 만 적는다.
 
-최종 갱신: 2026-10-16
+최종 갱신: 2026-12-07
 
 ## 완료
 
@@ -31,6 +31,8 @@
 - [x] 블로그 소개 문구를 현재 블로그(부동산 계산기, 주 3회)에 맞춤. `DESCRIPTION` 교체
 - [x] 제품 스크린샷 전부 재촬영 — 운영 사이트에서 찍어 Next.js 개발 버튼 제거. Take a Seat 은 게스트 모드 localStorage(`takeaseat.local-db.v1`)에 가상 데이터를 넣어 찍는다
 - [x] 화면 미리보기에 모바일 스크린샷(`mobileSrc`, `public/shots/*/m/`) 추가 — 휴대폰 테두리를 둘러 PC 화면 오른쪽 끝에 살짝 겹침, 설명은 위·사진은 섹션 폭 전체
+
+- [x] 오벙잇(`obi`, obi.pikaworks.kr)·데이츄(`daichuu`, daichuu.pikaworks.kr) 제품 추가. 대표 사진은 운영 사이트에서 찍음(`scripts/capture.mjs` 목록에도 넣음), 히어로 문구 «여섯 가지 제품», `DESCRIPTION` 갱신
 
 ## takeaseat-1 발행 준비 상태
 
