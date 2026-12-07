@@ -5,6 +5,8 @@ const shots = [
   { name: 'clipnote', url: 'https://clipnote.co.kr' },
   { name: 'takeaseat', url: 'https://takeaseat.co.kr' },
   { name: 'blog', url: 'https://blog.pikaworks.kr' },
+  { name: 'obi', url: 'https://obi.pikaworks.kr' },
+  { name: 'daichuu', url: 'https://daichuu.pikaworks.kr' },
 ];
 // extra URLs passed as CLI args: name=url
 for (const a of process.argv.slice(2)) {
