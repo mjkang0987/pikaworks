@@ -45,24 +45,23 @@ export default function Home() {
             delay={80}
             className="mt-6 text-4xl font-black leading-[1.15] tracking-tight text-ink sm:text-6xl"
           >
-            일상을 정리하는
+            무료 예약 관리, 가족 앨범,
             <br />
-            <span className="text-gradient">작은 도구들</span>
+            <span className="text-gradient">링크 카드, 동영상 플레이어</span>
           </Reveal>
           <Reveal
             as="p"
             delay={160}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
-            흩어진 링크, 예약, 영상, 모임, 기록을 가볍고 단정하게.<br className="hidden sm:block" />
-            PIKAWORKS가 만드는 여섯 가지 제품을 소개합니다.
+            일상 도구 7개, 전부 무료로 바로 쓰기
           </Reveal>
           <Reveal delay={240} className="mt-9">
             <a
               href="#products"
               className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-gold/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-gold-strong"
             >
-              제품 둘러보기
+              바로 써보기
               <svg
                 width="16"
                 height="16"
