@@ -574,6 +574,7 @@ export const PRODUCTS = [
     desc: '취득세·양도세·대출 한도·청약 가점을 직접 계산하고, 판단에 필요한 내용을 정리합니다.',
     href: 'https://blog.pikaworks.kr',
     ctaLabel: '블로그 방문하기',
+    price: '무료',
     shot: '/shots/blog.png',
     monogram: 'B',
     accent: '#0ea5e9',
