@@ -18,14 +18,15 @@ export async function generateMetadata({ params }) {
   const product = getProduct(slug);
   if (!product) return {};
 
-  const title = `${product.name} — ${product.tagline}`;
+  const title = product.seoTitle ?? `${product.name} — ${product.tagline}`;
+  const description = product.seoDescription ?? product.summary;
   return {
     title,
-    description: product.summary,
+    description,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title,
-      description: product.summary,
+      description,
       url: `/products/${product.slug}`,
       type: 'website',
       images: [{ url: product.shot, alt: `${product.name} 미리보기` }],
@@ -33,11 +34,22 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: 'summary_large_image',
       title,
-      description: product.summary,
+      description,
       images: [product.shot],
     },
   };
 }
+
+// JSON-LD용 제품별 분류·운영체제 (products.js의 href·ios·android와 일치)
+const APP_META = {
+  clipnote: { category: 'UtilitiesApplication', operatingSystem: ['Web', 'iOS'] },
+  takeaseat: { category: 'BusinessApplication', operatingSystem: 'Web' },
+  sweepea: { category: 'MultimediaApplication', operatingSystem: ['Web', 'Android'] },
+  pikaplayer: { category: 'MultimediaApplication', operatingSystem: 'Android' },
+  obi: { category: 'SocialNetworkingApplication', operatingSystem: 'Web' },
+  daichuu: { category: 'GameApplication', operatingSystem: 'Web' },
+  blog: { category: 'UtilitiesApplication', operatingSystem: 'Web' },
+};
 
 function WalkthroughSteps({ steps, slug }) {
   return (
@@ -76,6 +88,34 @@ export default async function ProductPage({ params }) {
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
 
+  const appMeta = APP_META[slug] ?? { category: 'UtilitiesApplication', operatingSystem: 'Web' };
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name,
+        applicationCategory: appMeta.category,
+        operatingSystem: appMeta.operatingSystem,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+        description: product.seoDescription ?? product.summary,
+        url: `https://pikaworks.kr/products/${slug}`,
+      },
+      ...(faq?.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faq.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: { '@type': 'Answer', text: item.a },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   const androidLink = android && (
     <a
       href={android}
@@ -89,6 +129,10 @@ export default async function ProductPage({ params }) {
 
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <SiteHeader />
 
       {/* ── hero ───────────────────────────────── */}
