@@ -504,6 +504,11 @@ export default async function ProductPage({ params }) {
                     </span>
                   </div>
                   <span className="break-keep text-sm leading-relaxed text-muted">{p.tagline}</span>
+                  {p.whenToUse && (
+                    <span className="break-keep text-sm leading-relaxed text-ink/70">
+                      {p.whenToUse}
+                    </span>
+                  )}
                 </Link>
               </Reveal>
             ))}

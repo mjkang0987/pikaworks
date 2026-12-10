@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 export default function ProductCard({ product }) {
-  const { slug, name, tagline, desc, shot, accent, monogram, status } = product;
+  const { slug, name, tagline, desc, shot, accent, monogram, status, href } = product;
   const cardRef = useRef(null);
 
   function onMove(e) {
@@ -24,19 +24,22 @@ export default function ProductCard({ product }) {
   }
 
   return (
-    <Link
-      href={`/products/${slug}`}
+    <div
       ref={cardRef}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-white shadow-[0_1px_2px_rgba(28,28,30,0.04)] transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(138,86,11,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-white shadow-[0_1px_2px_rgba(28,28,30,0.04)] transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(138,86,11,0.35)]"
       style={{
         transform:
           'perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))',
       }}
     >
       {/* screenshot / preview */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-bg-soft">
+      <Link
+        href={`/products/${slug}`}
+        className="relative block aspect-[16/10] overflow-hidden border-b border-border bg-bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+        aria-label={`${name} 자세히 보기`}
+      >
         {shot ? (
           <img
             src={shot}
@@ -68,7 +71,7 @@ export default function ProductCard({ product }) {
             {status}
           </span>
         )}
-      </div>
+      </Link>
 
       {/* body */}
       <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
@@ -81,25 +84,39 @@ export default function ProductCard({ product }) {
         </div>
         <p className="text-sm font-medium text-ink/80">{tagline}</p>
         <p className="text-sm leading-relaxed text-muted">{desc}</p>
-        <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand">
-          자세히 보기
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            className="transition-transform duration-300 group-hover:translate-x-1"
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <Link
+            href={`/products/${slug}`}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brand"
           >
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
+            자세히 보기
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-gold-strong"
+          >
+            바로 써보기
+            <span aria-hidden>↗</span>
+          </a>
+        </div>
       </div>
-    </Link>
+    </div>
   );
 }
