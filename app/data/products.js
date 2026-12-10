@@ -137,7 +137,6 @@ export const PRODUCTS = [
     href: 'https://takeaseat.co.kr',
     ctaLabel: 'Take a Seat 시작하기',
     price: '무료',
-    status: '무료',
     shot: '/shots/takeaseat.png',
     monogram: 'T',
     accent: '#ec4899',
