@@ -1,97 +1,93 @@
-'use client';
-
-import { useEffect, useState } from 'react';
+// 빌드 시점에 blog feed를 읽어 정적 HTML로 렌더링하는 서버 컴포넌트.
+// 브라우저 JS에 의존하지 않으므로 크롤러·no-JS 환경에서도 최신 글이 보인다.
+// feed를 가져오지 못하면 빌드를 깨지 않고 "최신 글 없음" fallback을 보여준다.
 
 const FEED_URL = 'https://blog.pikaworks.kr/feed.xml';
 const BLOG_URL = 'https://blog.pikaworks.kr';
 
+// 블로그가 KST 기준이므로 빌드 머신의 타임존과 무관하게 KST 날짜로 표시한다.
 function formatDate(iso) {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(
-    d.getDate()
-  ).padStart(2, '0')}`;
+  return new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+    .format(d)
+    .replace(/\. /g, '.')
+    .replace(/\.$/, '');
 }
 
-function BlogLink({ className = '' }) {
-  return (
-    <a
-      href={BLOG_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-strong ${className}`}
-    >
-      블로그에서 최신 글 보기
-      <span aria-hidden>↗</span>
-    </a>
-  );
+function decodeText(s) {
+  return s
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .trim();
 }
 
-export default function LatestPosts() {
-  // 'loading' | 'ok' | 'error'
-  const [state, setState] = useState('loading');
-  const [posts, setPosts] = useState([]);
-
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch(FEED_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`feed ${res.status}`);
-        const xml = await res.text();
-        const doc = new DOMParser().parseFromString(xml, 'application/xml');
-        if (doc.querySelector('parsererror')) throw new Error('parse error');
-
-        const entries = Array.from(doc.querySelectorAll('entry'))
-          .slice(0, 3)
-          .map((e) => {
-            const linkEl =
-              e.querySelector('link[rel="alternate"]') || e.querySelector('link');
-            return {
-              title: e.querySelector('title')?.textContent?.trim() ?? '',
-              url: linkEl?.getAttribute('href') ?? BLOG_URL,
-              date:
-                e.querySelector('published')?.textContent ??
-                e.querySelector('updated')?.textContent ??
-                '',
-            };
-          })
-          .filter((p) => p.title);
-
-        if (!alive) return;
-        if (!entries.length) throw new Error('empty');
-        setPosts(entries);
-        setState('ok');
-      } catch {
-        if (alive) setState('error');
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  // fetch 실패 → 섹션 대신 블로그 바로가기만
-  if (state === 'error') {
-    return <BlogLink />;
+function parseFeed(xml) {
+  const posts = [];
+  const entryRe = /<entry[\s>]([\s\S]*?)<\/entry>/g;
+  let m;
+  while ((m = entryRe.exec(xml)) && posts.length < 3) {
+    const body = m[1];
+    const title = decodeText(body.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? '');
+    const url = body.match(/<link\b[^>]*href="([^"]+)"/)?.[1] ?? BLOG_URL;
+    const date =
+      body.match(/<published[^>]*>([\s\S]*?)<\/published>/)?.[1] ??
+      body.match(/<updated[^>]*>([\s\S]*?)<\/updated>/)?.[1] ??
+      '';
+    if (title) posts.push({ title, url, date: date.trim() });
   }
+  return posts;
+}
 
-  if (state === 'loading') {
-    // 정적 HTML로 나가는 상태. 스크립트가 꺼져 있으면 피드를 가져올 수 없으므로
-    // 스켈레톤 대신 블로그 바로가기를 보여준다.
+async function fetchPosts() {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    let res;
+    try {
+      res = await fetch(FEED_URL, { signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!res.ok) return null;
+    const xml = await res.text();
+    const posts = parseFeed(xml);
+    return posts.length ? posts : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function LatestPosts() {
+  const posts = await fetchPosts();
+
+  // feed 실패 시 fallback — 빌드는 계속 진행된다.
+  if (!posts) {
     return (
-      <>
-        <BlogLink className="no-js-only" />
-        <ul className="js-only grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <li
-              key={i}
-              className="h-[92px] animate-pulse rounded-[var(--radius-card)] border border-border bg-white"
-            />
-          ))}
-        </ul>
-      </>
+      <p className="text-sm text-muted">
+        최신 글 없음.{' '}
+        <a
+          href={BLOG_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-strong"
+        >
+          블로그에서 최신 글 보기
+          <span aria-hidden>↗</span>
+        </a>
+      </p>
     );
   }
 
