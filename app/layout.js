@@ -2,7 +2,7 @@ import './globals.css';
 
 const SITE_URL = 'https://pikaworks.kr';
 const DESCRIPTION =
-  'PIKAWORKS는 링크 카드 앱 ClipNote, 무료 예약·고객 관리 Take a Seat, 비공개 가족 앨범 스위피, 광고 없는 동영상 플레이어 Pika Player, 오픈채팅 벙 모집·정산 오벙잇, 매일 두뇌 퍼즐 데이츄, 부동산 계산기 블로그를 만듭니다.';
+  'PIKAWORKS는 링크 카드 앱 ClipNote, 무료 예약·고객 관리 Take a Seat, 링크와 비밀번호를 아는 가족만 볼 수 있는 앨범 스위피, 광고 없는 동영상 플레이어 Pika Player, 오픈채팅 벙 모집·정산 오벙잇, 매일 두뇌 퍼즐 데이츄, 부동산 계산기 블로그를 만듭니다.';
 
 // GA4 측정 ID는 환경변수(NEXT_PUBLIC_GA_MEASUREMENT_ID)로만 받는다. 코드에 하드코딩하지 않는다.
 // 정적 내보내기(output: 'export')라 빌드 시점에 값이 박히고,
