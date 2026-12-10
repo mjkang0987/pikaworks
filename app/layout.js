@@ -4,6 +4,11 @@ const SITE_URL = 'https://pikaworks.kr';
 const DESCRIPTION =
   'PIKAWORKS는 링크 카드 앱 ClipNote, 무료 예약·고객 관리 Take a Seat, 비공개 가족 앨범 스위피, 광고 없는 동영상 플레이어 Pika Player, 오픈채팅 벙 모집·정산 오벙잇, 매일 두뇌 퍼즐 데이츄, 부동산 계산기 블로그를 만듭니다.';
 
+// GA4 측정 ID는 환경변수(NEXT_PUBLIC_GA_MEASUREMENT_ID)로만 받는다. 코드에 하드코딩하지 않는다.
+// 정적 내보내기(output: 'export')라 빌드 시점에 값이 박히고,
+// ID가 없으면 스크립트를 아예 렌더링하지 않아 빌드가 깨지지 않는다.
+const GA_MEASUREMENT_ID = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '').trim();
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -106,10 +111,25 @@ const JSON_LD = {
   ],
 };
 
+function GoogleAnalytics() {
+  if (!GA_MEASUREMENT_ID) return null;
+  return (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GA_MEASUREMENT_ID}');`,
+        }}
+      />
+    </>
+  );
+}
+
 export default function RootLayout({ children }) {
   return (
     <html lang="ko">
       <head>
+        <GoogleAnalytics />
         {/* 스크립트가 켜져 있을 때만 스크롤 리빌 초기 숨김을 활성화한다.
             (JS 비활성 환경에서는 이 스크립트가 실행되지 않아 전부 그대로 보인다) */}
         <script
