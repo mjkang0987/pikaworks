@@ -315,6 +315,7 @@ export const PRODUCTS = [
     href: 'https://sweepea.co.kr',
     ctaLabel: '웹에서 시작하기',
     android: 'https://play.google.com/store/apps/details?id=kr.co.sweepea.app',
+    price: '무료',
     status: '웹 · Android',
     walkthroughs: [
       {
