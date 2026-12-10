@@ -6,6 +6,7 @@
 *.pem
 npm-debug.log*
 .env*
+!.env.example
 /playwright-report
 /test-results
 __pycache__/
