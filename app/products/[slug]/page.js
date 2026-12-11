@@ -84,7 +84,7 @@ export default async function ProductPage({ params }) {
 
   const {
     name, tagline, summary, benefits, walkthroughs, features, gallery, steps, faq,
-    href, ctaLabel, ios, android, price, shot, accent,
+    href, ctaLabel, ios, android, price, shot, shotWidth, shotHeight, accent,
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
 
@@ -225,7 +225,7 @@ export default async function ProductPage({ params }) {
               rel="noopener noreferrer"
               className="block overflow-hidden rounded-[var(--radius-card)] border border-border bg-white shadow-[0_24px_60px_-30px_rgba(28,28,30,0.4)] transition-transform duration-500 hover:-translate-y-1"
             >
-              <img src={shot} alt={`${name} 화면`} className="w-full" />
+              <img src={shot} alt={`${name} 화면`} width={shotWidth} height={shotHeight} className="h-auto w-full" />
             </a>
           </Reveal>
         </section>

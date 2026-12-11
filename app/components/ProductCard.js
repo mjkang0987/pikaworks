@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 export default function ProductCard({ product }) {
-  const { slug, name, tagline, desc, shot, accent, monogram, status, href } = product;
+  const { slug, name, tagline, desc, shot, shotWidth, shotHeight, accent, monogram, status, href } = product;
   const cardRef = useRef(null);
 
   function onMove(e) {
@@ -44,6 +44,8 @@ export default function ProductCard({ product }) {
           <img
             src={shot}
             alt={`${name} 미리보기`}
+            width={shotWidth}
+            height={shotHeight}
             loading="lazy"
             className="h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
           />
