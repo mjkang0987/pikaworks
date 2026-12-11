@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "prebuild": "node scripts/webp.mjs",
+    "postbuild": "node scripts/clean-out-png.mjs",
     "webp": "node scripts/webp.mjs",
     "start": "next start",
     "lint": "next lint",
