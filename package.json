@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "prebuild": "node scripts/webp.mjs",
+    "webp": "node scripts/webp.mjs",
     "start": "next start",
     "lint": "next lint",
     "ig": "node scripts/ig.mjs"
@@ -19,6 +21,7 @@
     "autoprefixer": "^10.5.4",
     "playwright": "^1.61.1",
     "postcss": "^8.5.20",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.3"
   }
 }

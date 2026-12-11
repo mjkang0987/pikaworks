@@ -10,3 +10,7 @@ npm-debug.log*
 /playwright-report
 /test-results
 __pycache__/
+# scripts/webp.mjs가 빌드 시점에 PNG 원본에서 만드는 산출물 (커밋하지 않음)
+public/shots/**/*.webp
+!public/shots/sweepea.webp
+!public/shots/sweepea/*.webp
