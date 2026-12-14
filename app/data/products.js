@@ -50,6 +50,11 @@ export const PRODUCTS = [
         desc: '로그인 없이 바로 쓰고, 기록은 내 휴대폰에만 저장돼요. 광고도, 추적 도구도 없어요.',
       },
     ],
+    gallery: [
+      { src: 'https://okche.app/assets/cards/step-register-804.webp', title: '아이 정보', desc: '아이 이름과 프로필을 적어요. 사진과 챙겨야 할 약은 나중에 더해도 돼요.' },
+      { src: 'https://okche.app/assets/cards/step-diary-804.webp', title: '오늘의 일기', desc: '밥과 약, 반응을 버튼으로 빠르게 남겨요. 시간도 함께 기록돼요.' },
+      { src: 'https://okche.app/assets/cards/step-sillok-804.webp', title: '실록 그래프', desc: '날짜별 변화를 그래프로 보고, 사료를 바꾼 날 앞뒤를 비교해요.' },
+    ],
     steps: [
       '아이 이름을 적어요. 사진과 챙겨야 할 약은 나중에 더해도 돼요.',
       '오늘 먹은 밥을 남겨요. 다 먹음이나 남김을 누르면 시간도 함께 기록돼요.',
@@ -727,6 +732,11 @@ export const PRODUCTS = [
       { title: '계산기', desc: '취득세·양도세·DSR·중개보수·청약 가점처럼 자주 따져 보는 숫자를 바로 계산합니다. 새 계산기는 «계산기» 메뉴에 계속 모입니다.' },
       { title: '2주 시장 정리', desc: '2주간의 금리·거래·정책 흐름을 한 편으로 정리합니다.' },
       { title: '실전 가이드', desc: '계약·대출·신고처럼 실제로 거치는 절차를 순서대로 안내합니다.' },
+    ],
+    gallery: [
+      { src: 'https://blog.pikaworks.kr/assets/og/2026-12-11-seoul-2week-decline-high-risk-mortgage-weekly-review-ko.png', title: '이번 주 시장 정리', desc: '서울 아파트값과 금리 흐름을 매주 정리해요.' },
+      { src: 'https://blog.pikaworks.kr/assets/og/2026-12-09-housing-subscription-deposit-calculation-ko.png', title: '청약통장 계산', desc: '예치금과 납입인정액을 직접 계산해 봐요.' },
+      { src: 'https://blog.pikaworks.kr/assets/og/2026-12-07-special-supply-eligibility-guide-ko.png', title: '청약 특별공급', desc: '유형별 자격 조건을 한곳에서 비교해요.' },
     ],
     faq: [
       {
