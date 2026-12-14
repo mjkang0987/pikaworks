@@ -1,0 +1,6 @@
+{
+  "name": "pikaworks-ops",
+  "private": true,
+  "type": "module",
+  "dependencies": { "jose": "6.3.1" }
+}
