@@ -84,8 +84,8 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const {
-    name, tagline, summary, benefits, walkthroughs, appGuide, features, gallery, steps, faq, androidScreens,
-    href, ctaLabel, ios, android, price, shot, shotWidth, shotHeight, accent,
+    name, tagline, summary, benefits, walkthroughs, appGuide, features, gallery, steps, faq, androidScreens, quickLinks,
+    href, ctaLabel, ios, android, price, shot, shotWidth, shotHeight, shotAlt, shotHref, shotCaption, accent,
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
 
@@ -277,14 +277,34 @@ export default async function ProductPage({ params }) {
         <section className="mx-auto max-w-5xl px-5 py-14 sm:py-16">
           <Reveal>
             <a
-              href={href}
+              href={shotHref ?? href}
               target="_blank"
               rel="noopener noreferrer"
               className="block overflow-hidden rounded-[var(--radius-card)] border border-border bg-white shadow-[0_24px_60px_-30px_rgba(28,28,30,0.4)] transition-transform duration-500 hover:-translate-y-1"
             >
-              <img src={shot} alt={`${name} 화면`} width={shotWidth} height={shotHeight} className="h-auto w-full" />
+              <img src={shot} alt={shotAlt ?? `${name} 화면`} width={shotWidth} height={shotHeight} className="h-auto w-full" />
             </a>
+            {shotCaption && <p className="mt-4 break-keep text-center text-sm text-muted">{shotCaption}</p>}
           </Reveal>
+        </section>
+      )}
+
+      {quickLinks?.length > 0 && (
+        <section aria-labelledby="quick-links-title" className="border-t border-border bg-bg-soft">
+          <div className="mx-auto max-w-5xl px-5 py-14 sm:py-16">
+            <h2 id="quick-links-title" className="mb-7 text-2xl font-black tracking-tight text-ink sm:text-3xl">필요한 것부터 찾아보세요</h2>
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {quickLinks.map((item) => (
+                <li key={item.href} className="min-w-0">
+                  <a href={item.href} className="group flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-white p-5 focus-visible:outline-2 focus-visible:outline-brand">
+                    <h3 className="break-keep text-base font-bold text-ink">{item.title}</h3>
+                    <p className="mt-2 break-keep text-sm leading-relaxed text-muted">{item.desc}</p>
+                    <span className="mt-auto pt-4 text-sm font-semibold text-brand group-hover:underline">{item.label} <span aria-hidden>→</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
