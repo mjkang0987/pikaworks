@@ -5,7 +5,7 @@ export const PRODUCTS = [
     slug: 'okche',
     name: '옥체',
     tagline: '병원 갈 때 꺼내 보는 우리 아이 건강 기록',
-    desc: '강아지·고양이의 밥, 배변, 약, 병원 기록을 아이별로 남기고 진료 때 PDF로 보여 주세요.',
+    desc: '강아지·고양이의 밥, 배변, 약, 혈당, 병원 기록을 아이별로 남기고 진료 때 PDF로 보여 주세요.',
     whenToUse: '밥을 남긴 날이나 약을 먹인 시간을 바로 찾고 싶을 때',
     seoTitle: '강아지·고양이 건강 기록 앱 | 옥체',
     seoDescription: '식사, 배변, 구토, 투약과 병원 일정을 아이별로 기록하세요. 진료 때는 PDF로 보여 줄 수 있어요. 안드로이드에서 설치할 수 있습니다.',
@@ -19,14 +19,6 @@ export const PRODUCTS = [
     shotWidth: 804,
     shotHeight: 440,
     accent: '#263c58',
-    androidScreens: [
-      { src: '/shots/okche/android/overview.webp', title: '문안', alt: '아이별 오늘 기록과 일정을 모아 보는 옥체 문안 화면' },
-      { src: '/shots/okche/android/diary.webp', title: '건강 일기', alt: '식사, 배변, 구토를 눌러 기록하는 옥체 승정원일기 화면' },
-      { src: '/shots/okche/android/medicine.webp', title: '투약 알림', alt: '먹일 시간과 남은 약을 함께 확인하는 옥체 탕약 화면' },
-      { src: '/shots/okche/android/trends.webp', title: '건강 변화', alt: '최근 30일 구토 횟수를 그래프로 보는 옥체 실록 화면' },
-      { src: '/shots/okche/android/pdf.webp', title: '진료용 PDF', alt: '병원에 보여 줄 건강 기록을 한 장으로 모은 옥체 PDF 미리보기' },
-      { src: '/shots/okche/android/memories.webp', title: '사진과 기억', alt: '지난해 오늘의 반려동물 사진을 다시 보는 옥체 어진첩 화면' },
-    ],
     summary: '오늘 밥을 남겼는지, 약을 몇 시에 먹였는지 아이별로 남겨요. 진료실에서는 지난 기록을 PDF로 꺼내 보여 줄 수 있어요. 가입 없이 시작하고 기록은 내 휴대폰에 저장돼요.',
     features: [
       {
@@ -45,6 +37,23 @@ export const PRODUCTS = [
         title: '병원·예방접종 일정',
         desc: '다음 병원 예약과 예방접종 일정을 한곳에서 챙겨요.',
       },
+      {
+        title: '그래프로 보는 변화',
+        desc: '30일 단위 그래프로 식사와 구토 같은 기록의 변화를 보고, 사료나 약을 바꾼 날 앞뒤 2주를 비교해요.',
+      },
+      {
+        title: '사진첩과 기록 내보내기',
+        desc: '아이별 사진첩을 모아 보고, 기록은 엑셀·CSV 파일로 내보낼 수 있어요.',
+      },
+      {
+        title: '광고와 추적 없이',
+        desc: '로그인 없이 바로 쓰고, 기록은 내 휴대폰에만 저장돼요. 광고도, 추적 도구도 없어요.',
+      },
+    ],
+    steps: [
+      '아이 이름을 적어요. 사진과 챙겨야 할 약은 나중에 더해도 돼요.',
+      '오늘 먹은 밥을 남겨요. 다 먹음이나 남김을 누르면 시간도 함께 기록돼요.',
+      '지난 기록을 펼쳐 봐요. 실록에서 날짜별 변화를 보고 PDF로 저장해요.',
     ],
     faq: [
       {
@@ -56,8 +65,20 @@ export const PRODUCTS = [
         a: '아니요. 가입 없이 바로 기록할 수 있고, 기록은 내 휴대폰에 저장돼요.',
       },
       {
+        q: '기록과 사진은 어디에 저장되나요?',
+        a: '내 휴대폰에 저장돼요. 앱 잠금을 켜면 Face ID나 지문으로 열 수 있어요.',
+      },
+      {
+        q: '휴대폰을 바꿀 때 기록은 어떻게 옮기나요?',
+        a: '기존 휴대폰의 더보기에서 백업 파일을 저장하고, 새 휴대폰에서 백업에서 가져오기를 눌러 그 파일을 고르면 사진과 기록이 함께 옮겨져요.',
+      },
+      {
+        q: '가족과 같은 기록을 함께 쓸 수 있나요?',
+        a: '가족 공유는 준비 중이에요. 지금은 로그인 없이 내 휴대폰에서 기록할 수 있어요.',
+      },
+      {
         q: '무료로 쓸 수 있나요?',
-        a: '기본 기록은 무료로 시작할 수 있어요. 일부 기능은 인앱 구매로 열 수 있어요.',
+        a: '매일 쓰는 돌봄 일기는 무료예요. 전체 기간 그래프와 PDF는 2,900원 한 번 결제로 열 수 있고, 기기를 바꾸면 구매 복원으로 다시 열 수 있어요.',
       },
     ],
   },
@@ -694,11 +715,11 @@ export const PRODUCTS = [
     href: 'https://blog.pikaworks.kr',
     ctaLabel: '블로그 방문하기',
     price: '무료',
-    shot: '/shots/blog.webp',
-    shotWidth: 2560,
-    shotHeight: 1600,
+    shot: '/shots/blog.svg',
+    shotWidth: 1200,
+    shotHeight: 750,
     monogram: 'B',
-    accent: '#0ea5e9',
+    accent: '#f5b400',
     summary:
       '부동산 세금·대출·청약을 직접 계산해 보는 블로그입니다. 정책·제도를 풀어 쓰고, 숫자만 넣으면 바로 계산되는 무료 계산기와 풀이를 싣고, 2주 시장 정리와 실전 가이드도 냅니다.',
     features: [
