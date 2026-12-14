@@ -361,7 +361,8 @@ export default async function ProductPage({ params }) {
                       src={g.src}
                       alt={`${name} ${g.title} PC 화면`}
                       loading="lazy"
-                      className={`${g.mobileSrc ? 'w-[83%]' : 'w-full'} rounded-[var(--radius-card)] border border-border bg-white shadow-[0_18px_50px_-28px_rgba(28,28,30,0.45)]`}
+                      style={g.maxWidth ? { maxWidth: g.maxWidth } : undefined}
+                      className={`${g.mobileSrc ? 'w-[83%]' : g.maxWidth ? 'mx-auto w-full' : 'w-full'} rounded-[var(--radius-card)] border border-border bg-white shadow-[0_18px_50px_-28px_rgba(28,28,30,0.45)]`}
                     />
                     {g.mobileSrc && (
                       <div className="absolute bottom-0 right-0 w-[21%] rounded-[14%/6.5%] bg-ink p-[0.8%] shadow-[0_24px_60px_-20px_rgba(28,28,30,0.7)] ring-1 ring-black/10">
