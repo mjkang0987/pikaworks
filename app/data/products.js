@@ -54,6 +54,11 @@ export const PRODUCTS = [
       { src: 'https://okche.app/assets/cards/step-register-804.webp', title: '아이 정보', desc: '아이 이름과 프로필을 적어요. 사진과 챙겨야 할 약은 나중에 더해도 돼요.' },
       { src: 'https://okche.app/assets/cards/step-diary-804.webp', title: '오늘의 일기', desc: '밥과 약, 반응을 버튼으로 빠르게 남겨요. 시간도 함께 기록돼요.' },
       { src: 'https://okche.app/assets/cards/step-sillok-804.webp', title: '실록 그래프', desc: '날짜별 변화를 그래프로 보고, 사료를 바꾼 날 앞뒤를 비교해요.' },
+      { src: 'https://okche.app/assets/cards/medicine-804.webp', title: '약 기록', desc: '약 먹일 시간과 먹였는지, 남은 약을 확인해요.' },
+      { src: 'https://okche.app/assets/cards/diabetes-804.webp', title: '혈당 기록', desc: '혈당 수치도 아이별로 남기고 변화 흐름을 봐요.' },
+      { src: 'https://okche.app/assets/cards/album-804.webp', title: '사진첩', desc: '아이별 사진첩에서 지난 계절과 한 해를 돌아봐요.' },
+      { src: 'https://okche.app/assets/shots/compare-600.webp', title: '바꾼 날 앞뒤 비교', desc: '사료나 약을 바꾼 날을 기준으로 기록이 어떻게 달라졌는지 비교해요.' },
+      { src: 'https://okche.app/assets/shots/pdf-600.webp', title: '진료용 PDF', desc: '병원 가는 날 지난 기록을 PDF로 꺼내 보여 주세요.' },
     ],
     steps: [
       '아이 이름을 적어요. 사진과 챙겨야 할 약은 나중에 더해도 돼요.',
