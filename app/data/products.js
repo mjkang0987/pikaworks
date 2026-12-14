@@ -725,11 +725,11 @@ export const PRODUCTS = [
     href: 'https://blog.pikaworks.kr',
     ctaLabel: '블로그 방문하기',
     price: '무료',
-    shot: '/shots/blog.svg',
-    shotWidth: 1200,
-    shotHeight: 750,
+    shot: '/shots/blog.webp',
+    shotWidth: 2560,
+    shotHeight: 1600,
     monogram: 'B',
-    accent: '#f5b400',
+    accent: '#0ea5e9',
     summary:
       '부동산 세금·대출·청약을 직접 계산해 보는 블로그입니다. 정책·제도를 풀어 쓰고, 숫자만 넣으면 바로 계산되는 무료 계산기와 풀이를 싣고, 2주 시장 정리와 실전 가이드도 냅니다.',
     features: [
