@@ -14,3 +14,6 @@ __pycache__/
 public/shots/**/*.webp
 !public/shots/sweepea.webp
 !public/shots/sweepea/*.webp
+/ops/node_modules
+/ops/.wrangler
+/ops/.dev.vars*

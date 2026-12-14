@@ -1,0 +1,11 @@
+{
+  "name": "pikaworks-ops",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.pikaworks.kr", "custom_domain": true }],
+  // Set ADMIN_PATH_<PRODUCT SLUG> for each protected dashboard after rollout.
+  // Paths are relative to the product's official origin.
+  "secrets": { "required": ["OPS_ACCESS_TEAM", "OPS_ACCESS_AUD", "OPS_ACCESS_EMAIL"] }
+}
