@@ -362,6 +362,8 @@ export default async function ProductPage({ params }) {
                   <figure className={`relative mt-8 ${g.mobileSrc ? 'pb-[6%]' : ''}`}>
                     <img
                       src={g.src}
+                      width={g.width}
+                      height={g.height}
                       alt={`${name} ${g.title}${slug === 'okche' ? ' 앱 화면' : ' PC 화면'}`}
                       loading="lazy"
                       style={g.maxWidth ? { maxWidth: g.maxWidth } : undefined}
