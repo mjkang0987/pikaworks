@@ -84,7 +84,7 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const {
-    name, tagline, summary, benefits, walkthroughs, features, gallery, steps, faq, androidScreens,
+    name, tagline, summary, benefits, walkthroughs, appGuide, features, gallery, steps, faq, androidScreens,
     href, ctaLabel, ios, android, price, shot, shotWidth, shotHeight, accent,
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
@@ -213,11 +213,67 @@ export default async function ProductPage({ params }) {
               </a>
             )}
           </Reveal>
+          {appGuide?.length > 0 && (
+            <a href="#app-screens" className="mt-5 inline-block text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-4 hover:text-brand-strong">
+              앱 사용 순서 보기 <span aria-hidden>↓</span>
+            </a>
+          )}
         </div>
       </section>
 
+      {appGuide?.length > 0 && (
+        <section id="app-screens" aria-labelledby="app-guide-title" className="scroll-mt-24 border-t border-border bg-bg-soft">
+          <div className="mx-auto max-w-5xl px-5 py-14 sm:py-16">
+            <div className="mb-8 text-center">
+              <h2 id="app-guide-title" className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
+                옥체, 이렇게 써 보세요
+              </h2>
+              <p className="mx-auto mt-3 max-w-lg break-keep text-sm leading-relaxed text-muted">
+                필요한 상황을 골라 화면과 함께 따라 해 보세요. 이미지를 누르면 더 크게 볼 수 있어요.
+              </p>
+            </div>
+            <WalkthroughTabs labels={appGuide.map((tab) => tab.label)} ariaLabel="옥체 이용 방법">
+              {appGuide.map((tab) => (
+                <div key={tab.label}>
+                  <p className="mb-5 break-keep text-sm leading-relaxed text-ink">{tab.intro}</p>
+                  <ol className={`grid gap-4 sm:grid-cols-2 ${tab.steps.length === 3 ? 'lg:grid-cols-3' : ''}`}>
+                    {tab.steps.map(([title, description, shotName, alt], index) => {
+                      const src = `/shots/${slug}/preview/${shotName}-600.webp`;
+                      return (
+                        <li key={shotName} className="flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-white p-5">
+                          <div className="flex items-start gap-3">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">
+                              {index + 1}
+                            </span>
+                            <div className="min-w-0 break-keep">
+                              <h3 className="text-base font-bold text-ink">{title}</h3>
+                              <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>
+                            </div>
+                          </div>
+                          <div className="mt-auto pt-5">
+                            <a
+                              href={src}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${title} 화면 크게 보기 (새 탭)`}
+                              className="mx-auto block w-full max-w-[15rem] overflow-hidden rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-brand"
+                            >
+                              <img src={src} alt={alt} width={600} height={1304} loading="lazy" decoding="async" className="block h-auto w-full" />
+                            </a>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              ))}
+            </WalkthroughTabs>
+          </div>
+        </section>
+      )}
+
       {/* ── 대표 화면 ──────────────────────────── */}
-      {shot && !androidScreens?.length && (
+      {shot && !androidScreens?.length && !appGuide?.length && (
         <section className="mx-auto max-w-5xl px-5 py-14 sm:py-16">
           <Reveal>
             <a
@@ -328,7 +384,7 @@ export default async function ProductPage({ params }) {
       {/* ── 화면 미리보기 ──────────────────────── */}
       {gallery?.length > 0 && (
         <section
-          id={slug === 'okche' && !androidScreens?.length ? 'app-screens' : undefined}
+          id={slug === 'okche' && !androidScreens?.length && !appGuide?.length ? 'app-screens' : undefined}
           className={slug === 'okche' ? 'scroll-mt-24 border-t border-border bg-bg-soft' : 'border-t border-border bg-bg-soft'}
         >
           <div className="mx-auto max-w-5xl px-5 py-16 sm:py-20">

@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 
-export default function WalkthroughTabs({ labels, children }) {
+export default function WalkthroughTabs({ labels, children, ariaLabel = '가족 앨범 이용 방법' }) {
   const id = useId();
   const [active, setActive] = useState(0);
   const buttons = useRef([]);
@@ -23,7 +23,7 @@ export default function WalkthroughTabs({ labels, children }) {
 
   return (
     <>
-      <div role="tablist" aria-label="가족 앨범 이용 방법" className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-border bg-white p-1.5">
+      <div role="tablist" aria-label={ariaLabel} className={`mb-6 grid gap-2 rounded-xl border border-border bg-white p-1.5 ${labels.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
         {labels.map((label, index) => (
           <button
             key={label}
