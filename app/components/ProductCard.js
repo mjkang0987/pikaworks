@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 export default function ProductCard({ product }) {
-  const { slug, name, tagline, desc, shot, shotWidth, shotHeight, accent, monogram, status, href } = product;
+  const { slug, name, tagline, desc, shot, shotWidth, shotHeight, accent, monogram, status, href, cardAction } = product;
   const cardRef = useRef(null);
 
   function onMove(e) {
@@ -109,12 +109,12 @@ export default function ProductCard({ product }) {
             </svg>
           </Link>
           <a
-            href={href}
+            href={cardAction?.href ?? href}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-gold-strong"
           >
-            바로 써보기
+            {cardAction?.label ?? '바로 써보기'}
             <span aria-hidden>↗</span>
           </a>
         </div>

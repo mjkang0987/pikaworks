@@ -1,4 +1,58 @@
+const OKCHE_ANDROID = 'https://play.google.com/store/apps/details?id=app.okche';
+
 export const PRODUCTS = [
+  {
+    slug: 'okche',
+    name: '옥체',
+    tagline: '병원 갈 때 꺼내 보는 우리 아이 건강 기록',
+    desc: '강아지·고양이의 밥, 배변, 약, 병원 기록을 아이별로 남기고 진료 때 PDF로 보여 주세요.',
+    whenToUse: '밥을 남긴 날이나 약을 먹인 시간을 바로 찾고 싶을 때',
+    seoTitle: '강아지·고양이 건강 기록 앱 | 옥체',
+    seoDescription: '식사, 배변, 구토, 투약과 병원 일정을 아이별로 기록하세요. 진료 때는 PDF로 보여 줄 수 있어요. 안드로이드에서 설치할 수 있습니다.',
+    href: 'https://okche.app/',
+    ctaLabel: '옥체 공식 사이트',
+    android: OKCHE_ANDROID,
+    cardAction: { href: OKCHE_ANDROID, label: 'Google Play' },
+    price: '무료',
+    status: 'Android 출시',
+    shot: '/shots/okche.webp',
+    shotWidth: 804,
+    shotHeight: 440,
+    accent: '#263c58',
+    summary: '오늘 밥을 남겼는지, 약을 몇 시에 먹였는지 아이별로 남겨요. 진료실에서는 지난 기록을 PDF로 꺼내 보여 줄 수 있어요. 가입 없이 시작하고 기록은 내 휴대폰에 저장돼요.',
+    features: [
+      {
+        title: '아이별 건강 일기',
+        desc: '식사, 배변, 소변, 구토를 버튼으로 빠르게 기록해요. 강아지와 고양이를 함께 키워도 아이별로 모아 볼 수 있어요.',
+      },
+      {
+        title: '약 시간과 복용 기록',
+        desc: '약 먹일 시간에 알림을 받고, 먹였는지와 남은 약을 확인해요.',
+      },
+      {
+        title: '진료 때 보여 주는 PDF',
+        desc: '최근 기록을 한눈에 보고, 진료실에서 PDF로 펼쳐 보여 주세요.',
+      },
+      {
+        title: '병원·예방접종 일정',
+        desc: '다음 병원 예약과 예방접종 일정을 한곳에서 챙겨요.',
+      },
+    ],
+    faq: [
+      {
+        q: '어디서 설치할 수 있나요?',
+        a: '안드로이드용 옥체를 Google Play에서 받을 수 있어요.',
+      },
+      {
+        q: '회원가입이 필요한가요?',
+        a: '아니요. 가입 없이 바로 기록할 수 있고, 기록은 내 휴대폰에 저장돼요.',
+      },
+      {
+        q: '무료로 쓸 수 있나요?',
+        a: '기본 기록은 무료로 시작할 수 있어요. 일부 기능은 인앱 구매로 열 수 있어요.',
+      },
+    ],
+  },
   {
     slug: 'sweepea',
     name: '스위피 (Sweepea)',

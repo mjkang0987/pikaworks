@@ -42,6 +42,7 @@ export async function generateMetadata({ params }) {
 
 // JSON-LD용 제품별 분류·운영체제 (products.js의 href·ios·android와 일치)
 const APP_META = {
+  okche: { category: 'LifestyleApplication', operatingSystem: 'Android' },
   clipnote: { category: 'UtilitiesApplication', operatingSystem: ['Web', 'iOS'] },
   takeaseat: { category: 'BusinessApplication', operatingSystem: 'Web' },
   sweepea: { category: 'MultimediaApplication', operatingSystem: ['Web', 'Android'] },
