@@ -19,6 +19,14 @@ export const PRODUCTS = [
     shotWidth: 804,
     shotHeight: 440,
     accent: '#263c58',
+    androidScreens: [
+      { src: '/shots/okche/android/overview.webp', title: '문안', alt: '아이별 오늘 기록과 일정을 모아 보는 옥체 문안 화면' },
+      { src: '/shots/okche/android/diary.webp', title: '건강 일기', alt: '식사, 배변, 구토를 눌러 기록하는 옥체 승정원일기 화면' },
+      { src: '/shots/okche/android/medicine.webp', title: '투약 알림', alt: '먹일 시간과 남은 약을 함께 확인하는 옥체 탕약 화면' },
+      { src: '/shots/okche/android/trends.webp', title: '건강 변화', alt: '최근 30일 구토 횟수를 그래프로 보는 옥체 실록 화면' },
+      { src: '/shots/okche/android/pdf.webp', title: '진료용 PDF', alt: '병원에 보여 줄 건강 기록을 한 장으로 모은 옥체 PDF 미리보기' },
+      { src: '/shots/okche/android/memories.webp', title: '사진과 기억', alt: '지난해 오늘의 반려동물 사진을 다시 보는 옥체 어진첩 화면' },
+    ],
     summary: '오늘 밥을 남겼는지, 약을 몇 시에 먹였는지 아이별로 남겨요. 진료실에서는 지난 기록을 PDF로 꺼내 보여 줄 수 있어요. 가입 없이 시작하고 기록은 내 휴대폰에 저장돼요.',
     features: [
       {

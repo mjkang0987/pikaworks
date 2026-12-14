@@ -84,7 +84,7 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const {
-    name, tagline, summary, benefits, walkthroughs, features, gallery, steps, faq,
+    name, tagline, summary, benefits, walkthroughs, features, gallery, steps, faq, androidScreens,
     href, ctaLabel, ios, android, price, shot, shotWidth, shotHeight, accent,
   } = product;
   const others = PRODUCTS.filter((p) => p.slug !== slug);
@@ -217,7 +217,7 @@ export default async function ProductPage({ params }) {
       </section>
 
       {/* ── 대표 화면 ──────────────────────────── */}
-      {shot && (
+      {shot && !androidScreens?.length && (
         <section className="mx-auto max-w-5xl px-5 py-14 sm:py-16">
           <Reveal>
             <a
@@ -229,6 +229,47 @@ export default async function ProductPage({ params }) {
               <img src={shot} alt={`${name} 화면`} width={shotWidth} height={shotHeight} className="h-auto w-full" />
             </a>
           </Reveal>
+        </section>
+      )}
+
+      {androidScreens?.length > 0 && (
+        <section id="app-screens" aria-labelledby="app-screens-title" className="scroll-mt-24 border-t border-border bg-white">
+          <div className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
+            <Reveal className="mb-7 text-center sm:mb-9">
+              <h2 id="app-screens-title" className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
+                안드로이드 앱 화면
+              </h2>
+              <p className="mt-2 text-sm text-muted">이미지를 누르면 크게 볼 수 있어요.</p>
+            </Reveal>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-6 lg:grid-cols-3">
+              {androidScreens.map((screen) => (
+                <li key={screen.src} className="min-w-0">
+                  <figure>
+                    <a
+                      href={screen.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${screen.title} 화면 크게 보기 (새 탭)`}
+                      className="block overflow-hidden rounded-xl border border-border bg-bg-soft transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                    >
+                      <img
+                        src={screen.src}
+                        alt={screen.alt}
+                        width={810}
+                        height={1440}
+                        loading="lazy"
+                        decoding="async"
+                        className="block h-auto w-full"
+                      />
+                    </a>
+                    <figcaption className="mt-2 break-keep text-center text-sm font-semibold text-ink">
+                      {screen.title}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
