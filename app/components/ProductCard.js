@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 export default function ProductCard({ product }) {
-  const { slug, name, tagline, desc, shot, shotWidth, shotHeight, accent, monogram, status, href, cardAction } = product;
+  const { slug, name, tagline, desc, shot, shotWidth, shotHeight, accent, monogram, status, href, cardAction, cardShot } = product;
   const cardRef = useRef(null);
+  const preview = cardShot ?? { src: shot, width: shotWidth, height: shotHeight, alt: `${name} 미리보기` };
 
   function onMove(e) {
     const el = cardRef.current;
@@ -40,12 +41,12 @@ export default function ProductCard({ product }) {
         className="relative block aspect-[16/10] overflow-hidden border-b border-border bg-bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
         aria-label={`${name} 자세히 보기`}
       >
-        {shot ? (
+        {preview.src ? (
           <img
-            src={shot}
-            alt={`${name} 미리보기`}
-            width={shotWidth}
-            height={shotHeight}
+            src={preview.src}
+            alt={preview.alt}
+            width={preview.width}
+            height={preview.height}
             loading="lazy"
             className="h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
           />

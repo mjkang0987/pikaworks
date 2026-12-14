@@ -15,6 +15,12 @@ export const PRODUCTS = [
     cardAction: { href: OKCHE_ANDROID, label: 'Google Play' },
     price: '무료',
     status: 'Android 출시',
+    cardShot: {
+      src: '/shots/okche/cover.webp',
+      width: 960,
+      height: 600,
+      alt: '강아지와 고양이 사진과 옥체 앱의 건강 기록 그래프',
+    },
     shot: '/shots/okche.webp',
     shotWidth: 804,
     shotHeight: 440,
