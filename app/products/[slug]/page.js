@@ -327,7 +327,10 @@ export default async function ProductPage({ params }) {
 
       {/* ── 화면 미리보기 ──────────────────────── */}
       {gallery?.length > 0 && (
-        <section className="border-t border-border bg-bg-soft">
+        <section
+          id={slug === 'okche' && !androidScreens?.length ? 'app-screens' : undefined}
+          className={slug === 'okche' ? 'scroll-mt-24 border-t border-border bg-bg-soft' : 'border-t border-border bg-bg-soft'}
+        >
           <div className="mx-auto max-w-5xl px-5 py-16 sm:py-20">
             <Reveal className="mb-12 text-center">
               <h2 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
@@ -359,7 +362,7 @@ export default async function ProductPage({ params }) {
                   <figure className={`relative mt-8 ${g.mobileSrc ? 'pb-[6%]' : ''}`}>
                     <img
                       src={g.src}
-                      alt={`${name} ${g.title} PC 화면`}
+                      alt={`${name} ${g.title}${slug === 'okche' ? ' 앱 화면' : ' PC 화면'}`}
                       loading="lazy"
                       style={g.maxWidth ? { maxWidth: g.maxWidth } : undefined}
                       className={`${g.mobileSrc ? 'w-[83%]' : g.maxWidth ? 'mx-auto w-full' : 'w-full'} rounded-[var(--radius-card)] border border-border bg-white shadow-[0_18px_50px_-28px_rgba(28,28,30,0.45)]`}
