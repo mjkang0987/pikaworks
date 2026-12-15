@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
   const cardRef = useRef(null);
   const [cardHref, setCardHref] = useState(cardAction?.href ?? href);
   useEffect(() => {
-    if (cardAction?.ios && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    if (cardAction?.ios && /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) {
       setCardHref(cardAction.ios);
     } else if (cardAction?.android) {
       setCardHref(cardAction.android);
