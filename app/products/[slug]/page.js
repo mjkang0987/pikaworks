@@ -122,7 +122,7 @@ export default async function ProductPage({ params }) {
       href={android}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2.5 rounded-2xl bg-ink px-5 py-3 text-left text-white shadow-lg shadow-ink/20 transition-transform duration-300 hover:-translate-y-0.5"
+      className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-ink px-5 py-3 text-left text-white shadow-lg shadow-ink/20 transition-transform duration-300 hover:-translate-y-0.5"
     >
       <span><span className="block text-[10px] leading-tight text-white/70">Google Play에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
     </a>
@@ -191,7 +191,7 @@ export default async function ProductPage({ params }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-gold/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-gold-strong"
+              className="group inline-flex h-[52px] items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-gold/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-gold-strong"
             >
               {ctaLabel}
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
@@ -204,9 +204,9 @@ export default async function ProductPage({ params }) {
                 href={ios}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-2xl bg-ink px-5 py-3 text-left text-white shadow-lg shadow-ink/20 transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl border border-border bg-white px-5 py-3 text-left text-ink shadow-lg shadow-ink/10 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <span><span className="block text-[10px] leading-tight text-white/70">App Store에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
+                <span><span className="block text-[10px] leading-tight text-muted">App Store에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
               </a>
             )}
           </Reveal>
@@ -577,7 +577,7 @@ export default async function ProductPage({ params }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-brand-strong"
+              className="group inline-flex h-[52px] items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-[transform,background] duration-300 hover:-translate-y-0.5 hover:bg-brand-strong"
             >
               {ctaLabel}
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
@@ -590,9 +590,9 @@ export default async function ProductPage({ params }) {
                 href={ios}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-24px_rgba(28,28,30,0.4)]"
+                className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl border border-border bg-white px-5 py-3 text-left text-ink shadow-lg shadow-ink/10 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <span><span className="block text-[10px] leading-tight text-white/70">App Store에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
+                <span><span className="block text-[10px] leading-tight text-muted">App Store에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
               </a>
             )}
           </Reveal>
