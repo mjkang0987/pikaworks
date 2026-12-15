@@ -1,0 +1,31 @@
+name: 운영자 Worker 테스트
+
+# ops/ 는 main 머지로 배포되지 않는다(ops/deploy.sh 로 수동 배포).
+# 그래서 PR 단계에서 테스트를 돌려 둔다. Worker 가 제품 목록을 import 하므로 products.js 도 본다.
+on:
+  pull_request:
+    paths:
+      - 'ops/**'
+      - 'app/data/products.js'
+      - '.github/workflows/ops-test.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ops/**'
+      - 'app/data/products.js'
+      - '.github/workflows/ops-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ops/package-lock.json
+      - run: cd ops && npm ci --ignore-scripts && node --test worker.test.js
