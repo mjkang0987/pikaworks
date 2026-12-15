@@ -1,11 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function ProductCard({ product }) {
   const { slug, name, tagline, desc, shot, shotWidth, shotHeight, accent, monogram, status, href, cardAction, cardShot } = product;
   const cardRef = useRef(null);
+  const [cardHref, setCardHref] = useState(cardAction?.href ?? href);
+  useEffect(() => {
+    if (cardAction?.ios && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      setCardHref(cardAction.ios);
+    } else if (cardAction?.android) {
+      setCardHref(cardAction.android);
+    }
+  }, [cardAction, href]);
   const preview = cardShot ?? { src: shot, width: shotWidth, height: shotHeight, alt: `${name} 미리보기` };
 
   function onMove(e) {
@@ -110,7 +118,7 @@ export default function ProductCard({ product }) {
             </svg>
           </Link>
           <a
-            href={cardAction?.href ?? href}
+            href={cardHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-gold-strong"
