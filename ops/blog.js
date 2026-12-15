@@ -5,8 +5,10 @@ const origin = 'https://blog.pikaworks.kr';
 function normalize(post) {
   const url = new URL(post.u, origin);
   if (url.origin !== origin || typeof post.u !== 'string' || !post.u.startsWith('/') ||
-      !/^\d{4}\.\d{2}\.\d{2}$/.test(post.d) || typeof post.t !== 'string' ||
-      !Array.isArray(post.g) || !Array.isArray(post.c)) throw Error('Invalid search record');
+      typeof post.d !== 'string' || !/^\d{4}\.\d{2}\.\d{2}$/.test(post.d) || typeof post.t !== 'string' ||
+      !Array.isArray(post.g) || !Array.isArray(post.c) || typeof (post.c[0] ?? '') !== 'string') {
+    throw Error('Invalid search record');
+  }
   return {
     title: post.t, href: url.href, date: post.d, month: post.d.slice(0, 7),
     category: post.c[0] || '미분류', tags: post.g.join(' '),
@@ -34,11 +36,18 @@ function csv(posts, headers) {
 }
 
 export async function blogResponse(params, headers) {
-  let posts;
+  const posts = [];
+  let skipped = 0;
   try {
     const result = await fetch(origin + '/search.json', {signal: AbortSignal.timeout(7000)});
     if (!result.ok) throw Error('Index unavailable');
-    posts = (await result.json()).map(normalize).sort((a,b) => b.date.localeCompare(a.date));
+    const records = await result.json();
+    if (!Array.isArray(records)) throw Error('Index is not a list');
+    // One malformed record should not hide the rest of the index.
+    for (const record of records) {
+      try { posts.push(normalize(record)); } catch { skipped++; }
+    }
+    posts.sort((a,b) => b.date.localeCompare(a.date));
   } catch {
     return new Response('블로그 검색 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.',
       {status: 503, headers: {...headers, 'Content-Type': 'text/plain;charset=utf-8'}});
@@ -113,7 +122,7 @@ export async function blogResponse(params, headers) {
 .field-input{min-width:0;flex:1}.field-button{cursor:pointer;background:#222947;color:white}
 @media(max-width:740px){.charts{grid-template-columns:1fr}.post{grid-template-columns:96px auto}.post-title{grid-column:1/-1}.field-input{flex-basis:100%}}
 </style>${layout(true)}
-<main class="wrap"><div class="heading"><div><h1 class="h1">블로그 발행 현황</h1><p class="text">한국어 검색 목록 기준 · 첫 번째 카테고리로 집계</p></div>
+<main class="wrap"><div class="heading"><div><h1 class="h1">블로그 발행 현황</h1><p class="text">한국어 검색 목록 기준 · 첫 번째 카테고리로 집계${skipped ? ` · 형식 오류로 제외 ${skipped}건` : ''}</p></div>
 <nav class="actions"><a class="link btn" href="${origin}/" target="_blank" rel="noopener">블로그 열기 ${newTab}</a><a class="link btn" href="${link('export','csv')}">검색 결과 CSV</a></nav></div>
 <div class="charts"><section class="card panel"><h2 class="h2">월별 발행량 · 총 ${posts.length}건</h2>${chart(months,'month',month)}</section>
 <section class="card panel"><h2 class="h2">카테고리 비중</h2>${chart(categories,'category',category)}
