@@ -122,9 +122,9 @@ export default async function ProductPage({ params }) {
       href={android}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-ink px-5 py-3 text-left text-white shadow-lg shadow-ink/20 transition-transform duration-300 hover:-translate-y-0.5"
+      className="inline-flex h-[52px] items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-ink/20 transition-transform duration-300 hover:-translate-y-0.5"
     >
-      <span><span className="block text-[10px] leading-tight text-white/70">Google Play에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
+      Google Play <span aria-hidden>↗</span>
     </a>
   );
 
@@ -204,9 +204,9 @@ export default async function ProductPage({ params }) {
                 href={ios}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl border border-border bg-white px-5 py-3 text-left text-ink shadow-lg shadow-ink/10 transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-ink/10 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <span><span className="block text-[10px] leading-tight text-muted">App Store에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
+                App Store <span aria-hidden>↗</span>
               </a>
             )}
           </Reveal>
@@ -590,9 +590,9 @@ export default async function ProductPage({ params }) {
                 href={ios}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[52px] items-center gap-2.5 rounded-2xl border border-border bg-white px-5 py-3 text-left text-ink shadow-lg shadow-ink/10 transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-ink/10 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <span><span className="block text-[10px] leading-tight text-muted">App Store에서</span><span className="block text-sm font-bold leading-tight">다운로드</span></span>
+                App Store <span aria-hidden>↗</span>
               </a>
             )}
           </Reveal>
