@@ -122,8 +122,9 @@ export const PRODUCTS = [
     href: 'https://sweepea.co.kr',
     ctaLabel: '웹에서 시작하기',
     android: 'https://play.google.com/store/apps/details?id=kr.co.sweepea.app',
+    ios: 'https://apps.apple.com/kr/app/id6833693767',
     price: '무료',
-    status: '웹 · Android',
+    status: '웹 · Android · iOS',
     walkthroughs: [
       {
         title: '엄마·아빠가 새 앨범 만들기',
@@ -159,7 +160,7 @@ export const PRODUCTS = [
       },
       {
         q: '아이폰에서도 볼 수 있나요?',
-        a: '네. 아이폰에서도 카톡이나 문자로 받은 앨범 링크를 열면 웹에서 볼 수 있어요.',
+        a: '네. 아이폰 앱이 출시됐어요. 앱을 받아서 보거나, 카톡이나 문자로 받은 앨범 링크를 열어 웹에서 볼 수 있어요.',
       },
       {
         q: '초대 링크나 인증번호가 만료됐어요.',
