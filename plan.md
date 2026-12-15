@@ -2,7 +2,7 @@
 
 구조는 `index.md` 를 본다. 이 파일은 "지금 무엇이 되어 있고 다음에 뭘 하는가" 만 적는다.
 
-최종 갱신: 2026-12-07
+최종 갱신: 2026-12-15
 
 ## 완료
 
@@ -33,6 +33,24 @@
 - [x] 화면 미리보기에 모바일 스크린샷(`mobileSrc`, `public/shots/*/m/`) 추가 — 휴대폰 테두리를 둘러 PC 화면 오른쪽 끝에 살짝 겹침, 설명은 위·사진은 섹션 폭 전체
 
 - [x] 오벙잇(`obi`, obi.pikaworks.kr)·데이츄(`daichuu`, daichuu.pikaworks.kr) 제품 추가. 대표 사진은 운영 사이트에서 찍음(`scripts/capture.mjs` 목록에도 넣음), 히어로 문구 «여섯 가지 제품», `DESCRIPTION` 갱신
+
+## 운영자 Worker(`ops/`) PR #65 리뷰 반영 — 완료 (머지·배포 전)
+
+브랜치 `codex/pikaworks-admin-release` 에 직접 커밋한다. 배포(`ops/deploy.sh`)는 하지 않는다.
+
+| 요구사항 | 구현 방식 | 영향 파일 |
+|---|---|---|
+| ops 테스트가 CI 에서 돌지 않음 | `pull_request`·`main` push 에서 `ops/**`(+Worker 가 import 하는 `app/data/products.js`) 변경 시 `npm ci --ignore-scripts && node --test worker.test.js`. Node 20·`actions/*@v4` | `.github/workflows/ops-test.yml` |
+| 태그 선택자 금지 | `<style>` 의 태그·전역(`*`) 선택자를 클래스로 바꾸고 마크업에 클래스를 단다. 화면은 그대로 | `ops/view.js`, `ops/blog.js` |
+| 레코드 하나 오류로 전체 503 | 잘못된 레코드는 건너뛰고 «형식 오류로 제외 N건» 표시. 배열이 아니거나 fetch 실패일 때만 503 | `ops/blog.js` |
+| 새 창 링크 접근성 | `target="_blank"` 링크에 시각적 숨김 «(새 창)» 텍스트, ↗ 는 `aria-hidden` | `ops/view.js`, `ops/blog.js` |
+| 테스트 보강 | 부분 오류·비배열 503·새 창 안내·태그 선택자 부재 검사 | `ops/worker.test.js` |
+
+결과: 테스트 4건 통과(Node 20·22), 태그 선택자 교체 전후 스크린샷 20장 바이트 동일,
+새 창 안내 추가 후에는 ↗ 글리프 안티앨리어싱·호버 밑줄 1px 차이만 있음, 루트 `npm run build` 통과.
+남은 일: PR #65 머지 승인, 머지와 별개로 `ops/deploy.sh` 수동 배포.
+
+예상 결과(계획 당시): `node --test worker.test.js` 통과, Playwright 변경 전/후 스크린샷 픽셀 동일(숨김 텍스트·제외 안내 제외), 루트 사이트 빌드 무영향(`ops/` 는 루트에서 import 하지 않음).
 
 ## takeaseat-1 발행 준비 상태
 

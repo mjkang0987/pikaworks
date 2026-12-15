@@ -61,6 +61,8 @@ public/ig/*.png                 발행용 이미지 → https://pikaworks.kr/ig/
   ig-post.yml                   발행 크론
   ig-preview.yml                발행 전날 프리뷰 + 빈 큐 경고
   ig-token.yml                  토큰 갱신 크론
+  ops-test.yml                  ops/ 테스트 (PR·main push, ops/** 변경 시)
+ops/                            운영자용 Cloudflare Worker (9절)
 ```
 
 ### `pipeline/ideas/*.json` 필드
@@ -224,3 +226,19 @@ Next.js 16 정적 export(`output: 'export'`). `main` 에 push 하면 `deploy.yml
 이 리포는 링크와 피드만 쓴다. 블로그 성격(부동산 계산기, 월·수·금 발행)이 바뀌면
 `products.js` 의 blog 항목, 홈 최신 글 부제, `DESCRIPTION` 을 함께 고친다.
 
+## 9. 운영자 Worker (admin.pikaworks.kr)
+
+`ops/` 는 운영자 한 명만 보는 Cloudflare Worker 다. 루트 사이트 빌드와 무관하다
+(루트에서 `ops/` 를 import 하지 않는다). Worker 쪽은 `app/data/products.js` 를 읽는다.
+
+- **배포는 `ops/deploy.sh` 로 수동 실행한다. `main` 머지로는 배포되지 않는다.**
+  `deploy.yml` 은 GitHub Pages(홈페이지)만 배포한다. 스크립트가 테스트 → wrangler 로그인 →
+  Access 팀·운영자 이메일·AUD 입력 → 배포 → 로그인 리다이렉트 확인까지 한다
+- 인증: Cloudflare Access JWT(`Cf-Access-Jwt-Assertion`)를 Worker 가 다시 검증한다.
+  팀·AUD·운영자 이메일이 모두 맞아야 하고, 아니면 데이터를 읽기 전에 403
+- `/` — 제품 응답 점검(6초 제한) + 서비스 관리자 바로가기(`ADMIN_PATH_<SLUG>` 변수)
+- `/blog` — `blog.pikaworks.kr/search.json` 집계. 형식이 틀린 레코드는 건너뛰고
+  «형식 오류로 제외 N건» 으로 표시한다. 목록이 배열이 아니거나 못 불러오면 503
+- CSS 는 클래스 선택자만 쓴다(태그 선택자 금지, `worker.test.js` 가 검사).
+  새 창 링크는 `view.js` 의 `newTab`(↗ `aria-hidden` + 숨김 «(새 창)»)을 붙인다
+- 테스트: `cd ops && npm ci --ignore-scripts && node --test worker.test.js` (CI `ops-test.yml`)
