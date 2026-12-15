@@ -1,4 +1,4 @@
-import { escape, layout } from './view.js';
+import { escape, layout, newTab } from './view.js';
 
 const origin = 'https://blog.pikaworks.kr';
 
@@ -114,7 +114,7 @@ export async function blogResponse(params, headers) {
 @media(max-width:740px){.charts{grid-template-columns:1fr}.post{grid-template-columns:96px auto}.post-title{grid-column:1/-1}.field-input{flex-basis:100%}}
 </style>${layout(true)}
 <main class="wrap"><div class="heading"><div><h1 class="h1">블로그 발행 현황</h1><p class="text">한국어 검색 목록 기준 · 첫 번째 카테고리로 집계</p></div>
-<nav class="actions"><a class="link btn" href="${origin}/" target="_blank" rel="noopener">블로그 열기 ↗</a><a class="link btn" href="${link('export','csv')}">검색 결과 CSV</a></nav></div>
+<nav class="actions"><a class="link btn" href="${origin}/" target="_blank" rel="noopener">블로그 열기 ${newTab}</a><a class="link btn" href="${link('export','csv')}">검색 결과 CSV</a></nav></div>
 <div class="charts"><section class="card panel"><h2 class="h2">월별 발행량 · 총 ${posts.length}건</h2>${chart(months,'month',month)}</section>
 <section class="card panel"><h2 class="h2">카테고리 비중</h2>${chart(categories,'category',category)}
 <p class="text note">최근 발행일 · ${posts[0]?.date || '—'}</p></section></div>
@@ -125,7 +125,7 @@ ${pages > 1 ? `<p class="text note">${offset + 1}–${offset + visible.length}�
 <button class="field field-button">검색</button><a class="link field" href="/blog">초기화</a></form>
 ${pager}
 ${visible.map(post => `<a class="link post" href="${escape(post.href)}" target="_blank" rel="noopener">
-<small class="sub">${post.date}</small><span class="post-cat">${escape(post.category)}</span><b class="post-title">${escape(post.title)} ↗</b></a>`).join('') || '<p class="text note">조건에 맞는 글이 없습니다.</p>'}
+<small class="sub">${post.date}</small><span class="post-cat">${escape(post.category)}</span><b class="post-title">${escape(post.title)} ${newTab}</b></a>`).join('') || '<p class="text note">조건에 맞는 글이 없습니다.</p>'}
 ${pager}
 </section></main></body></html>`;
   return new Response(html, {headers: {...headers, 'Content-Type': 'text/html;charset=utf-8'}});

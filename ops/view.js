@@ -1,3 +1,6 @@
+// Hidden text tells screen readers the link opens a new window.
+export const newTab = '<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span>';
+
 export const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 function download(rows, time) {
@@ -22,16 +25,16 @@ ${layout(false)}
 <nav class="actions"><a class="link btn" download="pikaworks-${time.slice(0,10)}.csv" href="${download(rows,time)}">CSV 저장</a><a class="link btn" href="/">다시 점검 ↻</a></nav></div>
 <nav class="shortcuts" aria-label="서비스 관리자">
 ${links.map(({name,url}) => url
-  ? `<a class="link btn shortcut" href="${escape(url)}" target="_blank" rel="noopener">${escape(name)} 관리 ↗</a>`
+  ? `<a class="link btn shortcut" href="${escape(url)}" target="_blank" rel="noopener">${escape(name)} 관리 ${newTab}</a>`
   : `<span class="shortcut shortcut-off">${escape(name)} <small class="sub">미연결</small></span>`).join('')}
-<a class="link btn shortcut" href="/blog">블로그 관리 ↗</a></nav>
+<a class="link btn shortcut" href="/blog">블로그 관리 <span aria-hidden="true">↗</span></a></nav>
 <div class="summary"><article class="card stat"><div class="ring" style="--share:${normal / rows.length * 100}%"><b class="ring-value">${Math.round(normal / rows.length * 100)}%</b></div>
 <div>정상 응답<strong class="big">${normal} / ${rows.length}</strong></div></article>
 <article class="card stat"><div>확인 필요<strong class="big">${rows.length - normal}곳</strong></div></article>
 <article class="card stat"><div>응답 시간 중앙값<strong class="big">${median} ms</strong></div></article></div>
 <section class="card panel"><h2 class="h2">서비스별 응답 시간</h2><p class="text note">확인이 필요한 주소부터 표시합니다. 서비스 이름을 누르면 해당 페이지가 열립니다.</p>
 ${sorted.map(row => `<div class="row">
-<a class="link row-link" href="${escape(row.href)}" target="_blank" rel="noopener">${escape(row.name)} ↗<small class="sub">${escape(new URL(row.href).hostname)}</small></a>
+<a class="link row-link" href="${escape(row.href)}" target="_blank" rel="noopener">${escape(row.name)} ${newTab}<small class="sub">${escape(new URL(row.href).hostname)}</small></a>
 <span class="tag ${row.ok ? '' : 'bad'}">${row.ok ? '정상' : '확인'} · ${row.result}</span>
 <div class="track"><i class="fill${row.ok ? '' : ' warn'}" style="width:${100 * row.ms / Math.max(1,...times)}%"></i></div>
 <time class="ms">${row.ms === null ? '—' : row.ms + ' ms'}</time></div>`).join('')}
@@ -49,6 +52,7 @@ export function layout(blog) {
 .h1{margin:0;font-size:32px;letter-spacing:-1px}.text{margin:0;color:#56637a;font-size:14px}.link{color:inherit;text-decoration:none}
 .btn{box-sizing:border-box;border-radius:10px;background:white;border:1px solid #cad2e0;padding:10px 16px;font-weight:600}
 .btn:last-child{background:#414edb;color:white}.link:hover{text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:8px;margin-bottom:18px}
 .shortcut{box-sizing:border-box;padding:12px;border-radius:10px;font-size:14px;text-align:center}
 .shortcut-off{border:1px dashed #bfc7db;color:#58627a}
