@@ -88,7 +88,7 @@ export const PRODUCTS = [
     faq: [
       {
         q: '어디서 설치할 수 있나요?',
-        a: '안드로이드용 옥체를 Google Play에서 받을 수 있어요.',
+        a: '안드로이드와 아이폰에서 받을 수 있어요. Google Play와 App Store에서 옥체를 설치해 주세요.',
       },
       {
         q: '회원가입이 필요한가요?',
