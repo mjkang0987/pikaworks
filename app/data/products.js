@@ -13,7 +13,7 @@ export const PRODUCTS = [
     ctaLabel: '옥체 공식 사이트',
     android: OKCHE_ANDROID,
     ios: 'https://apps.apple.com/kr/app/id6835318282',
-    cardAction: { href: OKCHE_ANDROID, label: 'Google Play' },
+    cardAction: { label: '앱 받기', android: OKCHE_ANDROID, ios: 'https://apps.apple.com/kr/app/id6835318282' },
     price: '무료',
     status: 'Android · iOS 출시',
     cardShot: {
@@ -122,6 +122,7 @@ export const PRODUCTS = [
     seoDescription: '가입 없이 링크와 비밀번호만으로 가족과 나누는 비공개 가족 앨범. 아이의 오늘을 가족과 함께.',
     href: 'https://sweepea.co.kr',
     ctaLabel: '웹에서 시작하기',
+    cardAction: { label: '앱 받기', android: 'https://play.google.com/store/apps/details?id=kr.co.sweepea.app', ios: 'https://apps.apple.com/kr/app/id6833693767' },
     android: 'https://play.google.com/store/apps/details?id=kr.co.sweepea.app',
     ios: 'https://apps.apple.com/kr/app/id6833693767',
     price: '무료',
