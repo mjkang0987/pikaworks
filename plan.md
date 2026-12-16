@@ -59,7 +59,8 @@
 - 시크릿 `OPS_ACCESS_TEAM`·`OPS_ACCESS_EMAIL`·`OPS_ACCESS_AUD` 설정. 도메인이 생기기 전에는 AUD 를 알 수 없어
   자리표시 AUD(전원 거절)로 먼저 배포하고, 로그인 리다이렉트의 `meta` 토큰에서 실제 AUD 를 읽어 교체했다
 - 확인: `/`·`/blog`·그 외 경로 모두 Access 로그인으로 302, 로그인 후 화면 표시(운영자 확인)
-- 남은 일(선택): 첫 화면 서비스 관리자 바로가기용 `ADMIN_PATH_<SLUG>` 변수는 아직 안 넣었다 — 넣기 전엔 링크 없이 표시
+- 2026-12-16 서비스 관리자 바로가기 변수 `ADMIN_PATH_OKCHE`·`_SWEEPEA`·`_OBI`·`_DAICHUU` 설정(버전 `eeaaf385`).
+  공개 저장소라 경로는 `wrangler.jsonc` 에 적지 않고 배포 변수로만 둔다 — `deploy.sh` 는 `--keep-vars` 로 유지한다
 
 ## takeaseat-1 발행 준비 상태
 
