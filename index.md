@@ -231,6 +231,7 @@ Next.js 16 정적 export(`output: 'export'`). `main` 에 push 하면 `deploy.yml
 `ops/` 는 운영자 한 명만 보는 Cloudflare Worker 다. 루트 사이트 빌드와 무관하다
 (루트에서 `ops/` 를 import 하지 않는다). Worker 쪽은 `app/data/products.js` 를 읽는다.
 
+- 운영 중: 2026-12-15 첫 배포, Cloudflare Access 앱(`admin.pikaworks.kr`, 정책 `owner`) 연결됨
 - **배포는 `ops/deploy.sh` 로 수동 실행한다. `main` 머지로는 배포되지 않는다.**
   `deploy.yml` 은 GitHub Pages(홈페이지)만 배포한다. 스크립트가 테스트 → wrangler 로그인 →
   Access 팀·운영자 이메일·AUD 입력 → 배포 → 로그인 리다이렉트 확인까지 한다
